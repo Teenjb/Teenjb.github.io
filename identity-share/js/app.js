@@ -383,17 +383,12 @@ async function downloadCopy() {
   }
 }
 
-elements.dropZone.addEventListener('click', (event) => {
-  if (event.target !== elements.fileInput) elements.fileInput.click();
-});
-elements.dropZone.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    elements.fileInput.click();
-  }
-});
+elements.dropZone.addEventListener('click', () => elements.fileInput.click());
 elements.fileInput.addEventListener('change', () => processFile(elements.fileInput.files?.[0]));
-elements.clearButton.addEventListener('click', () => clearCurrentDocument());
+elements.clearButton.addEventListener('click', () => {
+  clearCurrentDocument();
+  elements.dropZone.focus();
+});
 elements.purpose.addEventListener('input', () => {
   renderPreview();
   setStatus('');
