@@ -34,6 +34,10 @@
     <header id="libraryHeader">
       <strong class="windowTitle">Library</strong>
       <output id="status" aria-live="polite"></output>
+      <button id="getMac" aria-label="Download for Mac" title="Download for Mac" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span>Download for Mac</span>
+      </button>
       <button
         id="keys"
         title="Keyboard shortcuts (⌘/)"
@@ -56,6 +60,14 @@
       </button>
       <button id="new">Import</button>
     </header>
+    <dialog id="macDownload" aria-labelledby="macTitle">
+      <form method="dialog"><h2 id="macTitle">Folio for Mac</h2><button aria-label="Close">×</button></form>
+      <strong>Apple Silicon only · M1 or newer</strong>
+      <p>Open Folio.dmg and drag Folio into Applications. The desktop app has its own local library.</p>
+      <p>Apple hasn’t notarized this build. It has an ad hoc signature, so macOS may block it. You can keep using Folio in your browser.</p>
+      <a class="getDmg" href="https://github.com/Teenjb/folio/releases/latest/download/Folio.dmg">Download Folio.dmg</a>
+      <a href="https://github.com/Teenjb/folio/releases/latest" target="_blank" rel="noopener noreferrer">Release notes and checksum ↗</a>
+    </dialog>
     <main id="library">
       <section id="feature" aria-labelledby="featureTitle">
         <div class="scene" aria-hidden="true"></div>

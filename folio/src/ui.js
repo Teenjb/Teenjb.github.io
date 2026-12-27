@@ -1269,3 +1269,4 @@ click("export", async () => {
   }
 });
 launchFolio(home);
+click("getMac", () => $("macDownload").showModal());
