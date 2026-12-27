@@ -1,2 +1,6 @@
 .superpowers/
 .worktrees/
+.DS_Store
+/_site/
+/folio/node_modules/
+/folio/dist/

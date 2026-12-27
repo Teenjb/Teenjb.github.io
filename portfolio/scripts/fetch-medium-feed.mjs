@@ -1,10 +1,10 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const profileUrl = 'https://medium.com/@fateennjb.i';
 const feedUrl = `${profileUrl}/feed`;
-const outputPath = resolve('data/medium-posts.json');
+const outputPath = fileURLToPath(new URL('../data/medium-posts.json', import.meta.url));
 
 function decodeEntities(value) {
   return value

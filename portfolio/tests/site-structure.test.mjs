@@ -122,3 +122,10 @@ test('provides restrained, accessible motion without scroll hijacking', () => {
   assert.doesNotMatch(css, /Fraunces/);
   assert.match(css, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/);
 });
+
+test('links to the two independently scoped tools', () => {
+  for (const directory of ['folio', 'identity-share']) {
+    assert.ok(html.includes(`href="/${directory}/"`));
+    assert.ok(sitemap.includes(`<loc>https://teenjb.me/${directory}/</loc>`));
+  }
+});

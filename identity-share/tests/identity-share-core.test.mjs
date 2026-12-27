@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { classifyInput, createWatermarkLabel, destroyPdfLoadingTask, normalizeOpacity, shouldShowInstallButton, toClampedRgba } from '../identity-share/js/core.js';
+import { classifyInput, createWatermarkLabel, destroyPdfLoadingTask, normalizeOpacity, shouldShowInstallButton, toClampedRgba } from '../js/core.js';
 
 test('classifies supported photo formats from their extension when MIME is missing', () => {
   for (const name of ['front.JPG', 'scan.png', 'photo.webp', 'photo.gif', 'photo.bmp', 'photo.avif', 'photo.heic', 'photo.heif', 'scan.tif', 'scan.tiff']) {

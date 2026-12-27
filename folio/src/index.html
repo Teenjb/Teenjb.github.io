@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://raw.githubusercontent.com; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Folio • PDF &amp; EPUB</title>
+    <link rel="preload" as="image" href="assets/Folio.png" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="splash.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="library.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#106449" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="stylesheet" href="web.css" />
+  </head>
+  <body class="launching">
+    <div id="splash" role="status" aria-label="Opening Folio">
+      <div class="signature" aria-hidden="true">
+        <div class="folioMark">
+          <i></i><i></i><i></i>
+          <img src="assets/Folio.png" alt="" width="160" height="160" />
+        </div>
+        <div class="wordmark"><span>Folio</span><b>.</b></div>
+      </div>
+      <div class="launchWait">Opening library…</div>
+    </div>
+    <script src="splash.js"></script>
+    <header id="libraryHeader">
+      <strong class="windowTitle">Library</strong>
+      <output id="status" aria-live="polite"></output>
+      <button
+        id="keys"
+        title="Keyboard shortcuts (⌘/)"
+        aria-label="Keyboard shortcuts"
+      >
+        ⌘
+      </button>
+      <button id="openTrash" aria-label="Open Trash">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg
+        >Trash <span id="trashCount"></span>
+      </button>
+      <button id="preferences" title="Settings (⌘,)" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M10 3h4l.8 2.4 1.7 1 2.5-.5 2 3.5-1.7 1.9v2l1.7 1.8-2 3.5-2.5-.5-1.7 1L14 21h-4l-.8-2.1-1.7-1-2.5.5-2-3.5 1.7-1.9v-2L3 9.2l2-3.5 2.5.5 1.7-1Z"
+          />
+          <circle cx="12" cy="12" r="3.1" /></svg
+        >Settings
+      </button>
+      <button id="new">Import</button>
+    </header>
+    <main id="library">
+      <section id="feature" aria-labelledby="featureTitle">
+        <div class="scene" aria-hidden="true"></div>
+        <div class="featureCopy">
+          <small id="eyebrow">FOLIO WORKSPACE</small>
+          <h1 id="featureTitle">Your library starts here.</h1>
+          <p id="featureInfo">
+            Drop a PDF to convert it or an EPUB to start editing.
+          </p>
+          <button id="pick">Choose PDF or EPUB</button>
+        </div>
+        <div id="featuredArt" aria-hidden="true"></div>
+      </section>
+      <section aria-labelledby="shelfTitle">
+        <div class="shelfbar">
+          <h2 id="shelfTitle">Your library<span>.</span></h2>
+          <span id="totalBooks"></span>
+          <label class="search"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.8" />
+              <path d="m16 16 5 5" /></svg
+            ><input
+              type="search"
+              placeholder="Search title or author"
+              aria-label="Search title or author"
+              id="search"
+          /></label>
+          <select id="sort" aria-label="Sort projects">
+            <option value="recent">Recent</option>
+            <option value="title">Title A–Z</option>
+            <option value="author">Author A–Z</option>
+          </select>
+          <div class="views">
+            <button id="grid" title="Grid view" aria-label="Grid view">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+              </svg></button
+            ><button id="list" title="List view" aria-label="List view">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="projects"></div>
+      </section>
+      <div id="dropHint" hidden>Drop your PDF or EPUB to import</div>
+    </main>
+    <dialog id="prefs" aria-labelledby="prefsHeading">
+      <form method="dialog">
+        <h2 id="prefsHeading">Settings</h2>
+        <button aria-label="Close settings">×</button>
+      </form>
+      <h3>Local library</h3>
+      <p>
+        Projects stay in this browser. Clearing site data removes your library.
+        Export important books to keep a copy.
+      </p>
+      <p id="offlineState">Preparing offline tools…</p>
+      <h3>PDF import</h3>
+      <label>Scan language<select id="lang"></select></label>
+      <label
+        ><input type="checkbox" id="force" /> Recognize text on every
+        page</label
+      >
+      <p>
+        By default, Folio uses existing PDF text and reads scanned pages on this
+        device.
+      </p>
+      <h3>Language packs</h3>
+      <p>
+        English and Indonesian are included. Download other languages once to
+        use them offline.
+      </p>
+      <div id="packs"></div>
+      <output id="packStatus" aria-live="polite"></output>
+    </dialog>
+    <main id="editor" hidden>
+      <div class="bar bookbar">
+        <button id="back">← Library</button><strong id="title"></strong
+        ><span id="count" aria-label="Conversion progress"></span
+        ><button id="pause"></button
+        ><button id="saveFailure" hidden>Retry save</button
+        ><button id="settings">Book details</button
+        ><button id="export">Export EPUB</button>
+      </div>
+      <progress id="progress"></progress>
+      <div class="bar pager">
+        <button
+          id="toggleSidebar"
+          aria-controls="sidebar"
+          aria-label="Toggle sidebar"
+          title="Toggle sidebar"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <rect x="2" y="3" width="16" height="14" rx="2" />
+            <path d="M8 3v14" />
+          </svg>
+        </button>
+        <div class="pageJump" role="group" aria-label="PDF navigation">
+          <button
+            id="prev"
+            aria-label="Previous page"
+            title="Previous page (←)"
+          >
+            ‹
+          </button>
+          <label
+            ><span id="unit">Page</span>
+            <input
+              id="number"
+              type="text"
+              inputmode="numeric"
+              aria-label="Page number"
+              title="Go to page (⌘G)"
+          /></label>
+          <span id="pageTotal"></span>
+          <button id="next" aria-label="Next page" title="Next page (→)">
+            ›
+          </button>
+        </div>
+        <select id="mode" aria-label="Page layout">
+          <option value="auto">Auto layout</option>
+          <option value="flow">Reflow</option>
+          <option value="fixed">Fixed page</option></select
+        ><button id="deletePage">Delete page</button
+        ><button id="focusMode">Hide PDF</button
+        ><button id="preview">Preview</button>
+      </div>
+      <div id="warnings"></div>
+      <div class="workspace">
+        <aside id="sidebar" aria-label="Document navigation">
+          <div class="navViews">
+            <button id="outlineTab">Outline</button>
+            <button id="flagsTab">Flagged <span id="flagCount"></span></button>
+            <button id="deletedTab">
+              Deleted <span id="deletedCount"></span>
+            </button>
+          </div>
+          <nav id="navList" aria-label="Document outline"></nav>
+        </aside>
+        <div class="split">
+          <section class="paper">
+            <div class="deskbar">Original PDF</div>
+            <div id="source">
+              <img id="original" hidden alt="Source PDF page" />
+            </div>
+          </section>
+          <section class="draft">
+            <div class="deskbar">
+              <div id="tools" role="toolbar" aria-label="Text formatting"></div>
+              <button id="undo" title="Undo (⌘Z)">↶</button
+              ><button id="redo" title="Redo (⇧⌘Z)">↷</button>
+            </div>
+            <div id="blocks"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <dialog
+      id="removeDialog"
+      aria-labelledby="removeTitle"
+      aria-describedby="removeInfo"
+    >
+      <h2 id="removeTitle"></h2>
+      <p id="removeInfo"></p>
+      <form method="dialog">
+        <button value="cancel" autofocus>Cancel</button
+        ><button value="delete" id="confirmRemove">Delete page</button>
+      </form>
+    </dialog>
+    <div id="undoTrash" hidden>
+      <span role="status"></span><button id="undoMove">Undo ⌘Z</button>
+    </div>
+    <dialog id="trash" aria-labelledby="trashTitle">
+      <div class="detailsHead">
+        <h2 id="trashTitle">Trash</h2>
+        <form method="dialog"><button>Done</button></form>
+      </div>
+      <p>
+        Projects stay here for 30 days before permanent deletion. Restoring a
+        project brings back all saved edits.
+      </p>
+      <div id="trashItems"></div>
+    </dialog>
+    <dialog id="metadata" aria-labelledby="detailsTitle">
+      <div class="detailsHead">
+        <h2 id="detailsTitle">Book details</h2>
+        <button id="close">Done</button>
+      </div>
+      <div class="detailsBody">
+        <section class="bookFields">
+          <img id="thumb" alt="Book cover" />
+          <label class="full">Title<input id="bookTitle" /></label>
+          <label>Author<input id="author" /></label>
+          <label
+            >Language code<input id="language" maxlength="12" placeholder="en"
+          /></label>
+          <div class="full coverControls">
+            <button id="replace">Choose image</button>
+            <button id="current">Use current page</button>
+            <button id="reset">Reset cover</button>
+          </div>
+          <label class="full keepPage"
+            ><input id="keep" type="checkbox" /> Include page 1 in the book
+            body</label
+          >
+        </section>
+        <div class="contentsHead">
+          <h3>Table of contents</h3>
+          <button id="add">+ Add current page</button>
+        </div>
+        <div class="tocLabels"><span>Entry title</span><span>Page</span></div>
+        <div id="toc"></div>
+      </div>
+    </dialog>
+    <dialog id="shortcuts" aria-labelledby="keysTitle">
+      <div class="detailsHead">
+        <h2 id="keysTitle">Keyboard shortcuts</h2>
+        <form method="dialog"><button>Done</button></form>
+      </div>
+      <div id="keyList"></div>
+    </dialog>
+    <dialog id="importError">
+      <h2>Import failed</h2>
+      <p></p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <dialog id="password">
+      <label>PDF password <input id="secret" type="password" /></label
+      ><button id="unlock">Unlock</button>
+    </dialog>
+    <script src="api.js"></script>
+    <script src="editor.js"></script>
+    <script src="navigation.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+body.launching {
+  overflow: hidden;
+}
+.launching > :is(header, main) {
+  visibility: hidden;
+}
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 47%, #fff 0%, var(--canvas) 65%);
+  color: var(--ink);
+}
+#splash::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56px;
+  app-region: drag;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.folioMark {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  perspective: 620px;
+  animation: unfold 680ms var(--ease-out) both;
+}
+.folioMark img {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 8px 8px #10241e18);
+}
+.folioMark i {
+  position: absolute;
+  inset: 24px;
+  background: #a0e5c1;
+  border-radius: 24px;
+  transform-origin: 8% 92%;
+  animation: leaf 920ms cubic-bezier(0.3, 0.05, 0.14, 1) both;
+  --turn: -48deg;
+}
+.folioMark i:nth-child(2) {
+  background: #4aab82;
+  --turn: -32deg;
+}
+.folioMark i:nth-child(3) {
+  background: #167655;
+  --turn: -16deg;
+}
+.wordmark {
+  display: flex;
+  font-size: 94px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  overflow: hidden;
+  padding-right: 9px;
+}
+.wordmark span {
+  animation: typeset 590ms 240ms var(--ease-out) both;
+}
+.wordmark b {
+  color: var(--accent);
+  animation: period 430ms 620ms var(--ease-out) both;
+}
+.launchWait {
+  position: absolute;
+  top: calc(50% + 106px);
+  font-size: 14px;
+  color: var(--muted);
+  animation: waiting 1.4s 1.3s ease-in-out infinite alternate both;
+}
+#splash.depart {
+  animation: depart 220ms ease-in forwards;
+}
+#splash.failed .launchWait {
+  animation: none;
+  text-align: center;
+  max-width: 80%;
+}
+#splash.failed button {
+  display: block;
+  margin: 14px auto;
+}
+@keyframes unfold {
+  from {
+    transform: translateX(110px) translateY(8px) scale(0.8);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes leaf {
+  0%,
+  100% {
+    transform: rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  35%,
+  48% {
+    transform: rotate(var(--turn)) rotateY(-22deg);
+    opacity: 1;
+  }
+  77% {
+    opacity: 1;
+  }
+}
+@keyframes typeset {
+  from {
+    transform: translateY(95%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes period {
+  from {
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(3%);
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes waiting {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes depart {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #splash,
+  #splash * {
+    animation: none !important;
+  }
+  .folioMark i {
+    display: none;
+  }
+}
